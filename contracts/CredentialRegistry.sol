@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
+import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
+
+/// @title  CredentialRegistry
+/// @notice Issue, verify and revoke academic credentials without storing
+///         any personal data on-chain (only a hash of the graduate's data).
+/// @dev    SKELETON written in Task 1 (setup & design).
+///         Every "TODO (Task N)" is filled by the teammate who owns Task N.
+///         Do not rename functions/events/errors without telling the team.
+contract CredentialRegistry is AccessControl, Pausable {
+    // =========================================================
+    //  Roles  (Task 3)
+    //  Admin = DEFAULT_ADMIN_ROLE (from AccessControl)
+    // =========================================================
+    bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
+    bytes32 public constant REVOKER_ROLE = keccak256("REVOKER_ROLE");
+
+    // =========================================================
+    //  Data model  (Task 2)
+    // =========================================================
+
+    /// @dev Stored status. "Expired" is NOT stored: it is computed
+    ///      from expiresAt when the credential is read.
+    enum Status {
+        None, // credential does not exist
+        Active,
+        Revoked // final, can never go back to Active
+    }
+
+    /// @dev What a verifier (employer / public) receives.
+    enum VerifyResult {
+        NotFound,
+        Valid,
+        Revoked,
+        Expired
+    }
+
+    struct Credential {
+        address issuer; // who issued it (helps detect a fake issuer)
+        uint64 issuedAt; // block.timestamp at issue
+        uint64 expiresAt; // 0 = never expires (normal university degree)
+        Status status;
+    }
+
+    /// @dev key = keccak256(graduate data + salt), computed OFF-chain.
+    ///      Name, student ID, etc. never touch the blockchain.
+    mapping(bytes32 => Credential) private _credentials;
+
+    // =========================================================
+    //  Events  (one for every state change)
+    //  Role changes already emit RoleGranted / RoleRevoked (AccessControl)
+    //  Pause changes already emit Paused / Unpaused (Pausable)
+    // =========================================================
+    event CredentialIssued(bytes32 indexed credentialHash, address indexed issuer, uint64 expiresAt);
+
+    event CredentialRevoked(bytes32 indexed credentialHash, address indexed revoker, string reason);
+
+    // =========================================================
+    //  Custom errors
+    // =========================================================
+    error ZeroAddress();
+    error ZeroHash();
+    error InvalidExpiry();
+    error EmptyReason();
+    error CredentialAlreadyExists(bytes32 credentialHash);
+    error CredentialNotFound(bytes32 credentialHash);
+    error CredentialAlreadyRevoked(bytes32 credentialHash);
+
+    // =========================================================
+    //  Constructor
+    // =========================================================
+    constructor(address admin) {
+        if (admin == address(0)) revert ZeroAddress();
+        _grantRole(DEFAULT_ADMIN_ROLE, admin);
+    }
+
+    // =========================================================
+    //  Admin functions  (Task 3)
+    // =========================================================
+
+    function addIssuer(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO (Task 3): reject zero address, then grant ISSUER_ROLE
+    }
+
+    function removeIssuer(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO (Task 3): revoke ISSUER_ROLE
+    }
+
+    function addRevoker(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO (Task 3): reject zero address, then grant REVOKER_ROLE
+    }
+
+    function removeRevoker(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO (Task 3): revoke REVOKER_ROLE
+    }
+
+    function pause() external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO (Task 3): stop issuing and revoking in an emergency
+    }
+
+    function unpause() external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO (Task 3): resume normal operation
+    }
+
+    // =========================================================
+    //  Issue  (Task 4)   transition: None -> Active
+    // =========================================================
+
+    function issueCredential(bytes32 credentialHash, uint64 expiresAt)
+        external
+        onlyRole(ISSUER_ROLE)
+        whenNotPaused
+    {
+        // TODO (Task 4):
+        //  - reject zero hash                      -> ZeroHash
+        //  - reject duplicate (status != None)     -> CredentialAlreadyExists
+        //  - reject expiresAt in the past (if != 0) -> InvalidExpiry
+        //  - store the Credential with status Active
+        //  - emit CredentialIssued
+    }
+
+    // =========================================================
+    //  Revoke  (Task 5)   transition: Active -> Revoked (final)
+    // =========================================================
+
+    function revokeCredential(bytes32 credentialHash, string calldata reason)
+        external
+        onlyRole(REVOKER_ROLE)
+        whenNotPaused
+    {
+        // TODO (Task 5):
+        //  - reject empty reason                   -> EmptyReason
+        //  - reject non-existent credential        -> CredentialNotFound
+        //  - reject already revoked                -> CredentialAlreadyRevoked
+        //  - set status to Revoked
+        //  - emit CredentialRevoked
+        //  NOTE: reason = short code (e.g. "ACADEMIC_FRAUD"), never personal data
+    }
+
+    // =========================================================
+    //  Read & verify  (Task 2)   anyone can call, free (view)
+    // =========================================================
+
+    function verifyCredential(bytes32 credentialHash) external view returns (VerifyResult) {
+        // TODO (Task 2):
+        //  None    -> NotFound
+        //  Revoked -> Revoked
+        //  Active and expiresAt != 0 and block.timestamp > expiresAt -> Expired
+        //  otherwise -> Valid
+    }
+
+    function getCredential(bytes32 credentialHash) external view returns (Credential memory) {
+        // TODO (Task 2): return the stored credential
+    }}
