@@ -82,27 +82,29 @@ contract CredentialRegistry is AccessControl, Pausable {
     // =========================================================
 
     function addIssuer(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO (Task 3): reject zero address, then grant ISSUER_ROLE
+       if (account == address(0)) revert ZeroAddress();
+  _grantRole(ISSUER_ROLE, account);
     }
 
     function removeIssuer(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO (Task 3): revoke ISSUER_ROLE
+        _revokeRole(ISSUER_ROLE, account);
     }
 
     function addRevoker(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO (Task 3): reject zero address, then grant REVOKER_ROLE
+        if (account == address(0)) revert ZeroAddress();
+_grantRole(REVOKER_ROLE, account);
     }
 
     function removeRevoker(address account) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO (Task 3): revoke REVOKER_ROLE
+        _revokeRole(REVOKER_ROLE, account);
     }
 
     function pause() external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO (Task 3): stop issuing and revoking in an emergency
+        _pause();
     }
 
     function unpause() external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO (Task 3): resume normal operation
+        _unpause();
     }
 
     // =========================================================
