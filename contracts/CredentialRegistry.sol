@@ -116,12 +116,26 @@ _grantRole(REVOKER_ROLE, account);
         onlyRole(ISSUER_ROLE)
         whenNotPaused
     {
-        // TODO (Task 4):
-        //  - reject zero hash                      -> ZeroHash
-        //  - reject duplicate (status != None)     -> CredentialAlreadyExists
-        //  - reject expiresAt in the past (if != 0) -> InvalidExpiry
-        //  - store the Credential with status Active
-        //  - emit CredentialIssued
+        if (credentialHash == bytes32(0)) {
+    revert ZeroHash();
+}
+
+if (_credentials[credentialHash].status != Status.None) {
+    revert CredentialAlreadyExists(credentialHash);
+}
+
+if (expiresAt != 0 && expiresAt <= block.timestamp) {
+    revert InvalidExpiry();
+}
+
+_credentials[credentialHash] = Credential({
+    issuer: msg.sender,
+    issuedAt: uint64(block.timestamp),
+    expiresAt: expiresAt,
+    status: Status.Active
+});
+
+emit CredentialIssued(credentialHash, msg.sender, expiresAt);
     }
 
     // =========================================================
