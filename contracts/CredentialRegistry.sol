@@ -144,14 +144,41 @@ contract CredentialRegistry is AccessControl, Pausable {
     //  Read & verify  (Task 2)   anyone can call, free (view)
     // =========================================================
 
-    function verifyCredential(bytes32 credentialHash) external view returns (VerifyResult) {
-        // TODO (Task 2):
-        //  None    -> NotFound
-        //  Revoked -> Revoked
-        //  Active and expiresAt != 0 and block.timestamp > expiresAt -> Expired
-        //  otherwise -> Valid
+    
+function verifyCredential(bytes32 credentialHash)
+    external
+    view
+    returns (VerifyResult)
+{
+    Credential storage credential = _credentials[credentialHash];
+
+    if (credential.status == Status.None) {
+        return VerifyResult.NotFound;
     }
 
-    function getCredential(bytes32 credentialHash) external view returns (Credential memory) {
-        // TODO (Task 2): return the stored credential
-    }}
+    if (credential.status == Status.Revoked) {
+        return VerifyResult.Revoked;
+    }
+
+    if (
+        credential.expiresAt != 0 &&
+        block.timestamp > credential.expiresAt
+    ) {
+        return VerifyResult.Expired;
+    }
+
+    return VerifyResult.Valid;
+}
+
+
+    function getCredential(bytes32 credentialHash)
+    external
+    view
+    returns (Credential memory)
+{
+    if (_credentials[credentialHash].status == Status.None) {
+        revert CredentialNotFound(credentialHash);
+    }
+
+    return _credentials[credentialHash];
+}}
