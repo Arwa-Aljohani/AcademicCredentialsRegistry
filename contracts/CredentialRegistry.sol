@@ -142,19 +142,33 @@ emit CredentialIssued(credentialHash, msg.sender, expiresAt);
     //  Revoke  (Task 5)   transition: Active -> Revoked (final)
     // =========================================================
 
-    function revokeCredential(bytes32 credentialHash, string calldata reason)
-        external
-        onlyRole(REVOKER_ROLE)
-        whenNotPaused
-    {
-        // TODO (Task 5):
-        //  - reject empty reason                   -> EmptyReason
-        //  - reject non-existent credential        -> CredentialNotFound
-        //  - reject already revoked                -> CredentialAlreadyRevoked
-        //  - set status to Revoked
-        //  - emit CredentialRevoked
-        //  NOTE: reason = short code (e.g. "ACADEMIC_FRAUD"), never personal data
+    function revokeCredential(
+    bytes32 credentialHash,
+    string calldata reason
+)
+    external
+    onlyRole(REVOKER_ROLE)
+    whenNotPaused
+{
+    if (bytes(reason).length == 0) {
+        revert EmptyReason();
     }
+
+    Credential storage credential = _credentials[credentialHash];
+
+    if (credential.status == Status.None) {
+        revert CredentialNotFound(credentialHash);
+    }
+
+    if (credential.status == Status.Revoked) {
+        revert CredentialAlreadyRevoked(credentialHash);
+    }
+
+    credential.status = Status.Revoked;
+
+    emit CredentialRevoked(credentialHash, msg.sender, reason);
+}
+    
 
     // =========================================================
     //  Read & verify  (Task 2)   anyone can call, free (view)
