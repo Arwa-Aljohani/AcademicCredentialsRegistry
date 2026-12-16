@@ -29,6 +29,13 @@ describe("Task 3 - Access Control", function () {
     zeroAddress = ethers.ZeroAddress;
 
   });
+  it("should reject deployment with zero admin address", async function () {
+    const Registry = await ethers.getContractFactory("CredentialRegistry");
+
+    await expect(
+        Registry.deploy(zeroAddress)
+    ).to.be.revertedWithCustomError(Registry, "ZeroAddress");
+});
 
   describe("Issuer Role", function () {
 
@@ -71,6 +78,13 @@ describe("Task 3 - Access Control", function () {
       ).to.be.reverted;
 
     });
+    it("should prevent non-admin from removing an issuer", async function () {
+    await registry.addIssuer(issuer.address);
+
+    await expect(
+        registry.connect(unauthorized).removeIssuer(issuer.address)
+    ).to.be.reverted;
+});
 
   });
 
@@ -115,6 +129,13 @@ describe("Task 3 - Access Control", function () {
       ).to.be.reverted;
 
     });
+    it("should prevent non-admin from removing a revoker", async function () {
+    await registry.addRevoker(revoker.address);
+
+    await expect(
+        registry.connect(unauthorized).removeRevoker(revoker.address)
+    ).to.be.reverted;
+});
 
   });
 
