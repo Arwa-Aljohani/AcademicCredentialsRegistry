@@ -5,7 +5,7 @@
 - Contracts analyzed: 7
 - Detectors: 102
 - Findings: 10
-- Hardhat tests: 35 passing
+- Hardhat tests: 38 passing
 
 ## Findings Register
 
@@ -23,7 +23,7 @@
 | ID-9 | unindexed-event-address | Informational | OpenZeppelin | Reviewed: OpenZeppelin dependency event lacks indexed address; informational indexing observation |
 
 ## Test Evidence
-Full Hardhat test suite: 35 passing.
+Full Hardhat test suite: 38 passing.
 
 ## Notes
 - No findings are marked as fixed at this stage.

@@ -2,16 +2,19 @@
 
 
   Task 3 - Access Control
+    ✔ should reject deployment with zero admin address
     Issuer Role
       ✔ should allow admin to add an issuer
       ✔ should allow admin to remove an issuer
       ✔ should reject adding the zero address as issuer
       ✔ should prevent non-admin from adding an issuer
+      ✔ should prevent non-admin from removing an issuer
     Revoker Role
       ✔ should allow admin to add a revoker
       ✔ should allow admin to remove a revoker
       ✔ should reject adding the zero address as revoker
       ✔ should prevent non-admin from adding a revoker
+      ✔ should prevent non-admin from removing a revoker
     Pause and Unpause
       ✔ should allow admin to pause the contract
       ✔ should allow admin to unpause the contract
@@ -48,5 +51,5 @@
     ✔ Should prevent reissuing a revoked credential
 
 
-  35 passing (1s)
+  38 passing (1s)
 
