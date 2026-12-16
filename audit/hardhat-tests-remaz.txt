@@ -1,0 +1,52 @@
+◇ injected env (0) from .env
+
+
+  Task 3 - Access Control
+    Issuer Role
+      ✔ should allow admin to add an issuer
+      ✔ should allow admin to remove an issuer
+      ✔ should reject adding the zero address as issuer
+      ✔ should prevent non-admin from adding an issuer
+    Revoker Role
+      ✔ should allow admin to add a revoker
+      ✔ should allow admin to remove a revoker
+      ✔ should reject adding the zero address as revoker
+      ✔ should prevent non-admin from adding a revoker
+    Pause and Unpause
+      ✔ should allow admin to pause the contract
+      ✔ should allow admin to unpause the contract
+      ✔ should prevent non-admin from pausing the contract
+      ✔ should prevent non-admin from unpausing the contract
+
+  Task 4 - Issue Credentials
+    ✔ should issue a credential successfully
+    ✔ should reject a zero credential hash
+    ✔ should reject duplicate credentials
+    ✔ should reject an expiration date in the past
+    ✔ should store the correct issuer and expiration date
+    ✔ should reject issuance by an unauthorized account
+    ✔ should reject issuance when the contract is paused
+
+  Task 2 - Credential Data and Privacy
+    ✔ Should return NotFound for a non-existent credential
+    ✔ Should reject reading a non-existent credential
+    ✔ Should generate the same hash for the same data and salt
+    ✔ Should generate a different hash when student data changes
+    ✔ Should generate a different hash when salt changes
+    ✔ Should generate a 32-byte credential hash
+
+  Task 5 - Credential Lifecycle
+    ✔ Should revoke an active credential
+    ✔ Should emit CredentialRevoked event
+    ✔ Should reject a non-existent credential
+    ✔ Should prevent double revocation
+    ✔ Should reject an empty revocation reason
+    ✔ Should reject unauthorized revocation
+    ✔ Should prevent revocation while paused
+    ✔ Should detect an expired credential
+    ✔ Should keep permanent credentials valid
+    ✔ Should prevent reissuing a revoked credential
+
+
+  35 passing (1s)
+
