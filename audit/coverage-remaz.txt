@@ -12,7 +12,7 @@ Instrumenting for coverage...
 Compilation:
 ============
 
-Nothing to compile
+Compiled 7 Solidity files successfully (evm target: paris).
 
 Network Info
 ============
@@ -66,12 +66,13 @@ Network Info
     ✔ Should reject an empty revocation reason
     ✔ Should reject unauthorized revocation
     ✔ Should prevent revocation while paused
+    ✔ Should expire a credential exactly at its expiry time
     ✔ Should detect an expired credential
     ✔ Should keep permanent credentials valid
     ✔ Should prevent reissuing a revoked credential
 
 
-  38 passing (1s)
+  39 passing (1s)
 
 -------------------------|----------|----------|----------|----------|----------------|
 File                     |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |

@@ -106,6 +106,20 @@ describe("Task 5 - Credential Lifecycle", function () {
         );
     });
 
+    it("Should expire a credential exactly at its expiry time", async function () {
+        const expiringHash = ethers.id("ExactExpiryCredential");
+        const expiry = (await time.latest()) + 3600;
+
+        await registry.connect(issuer).issueCredential(
+            expiringHash, expiry
+        );
+
+        await time.increaseTo(expiry);
+
+        expect(
+            await registry.verifyCredential(expiringHash)
+        ).to.equal(3n);
+    });
     it("Should detect an expired credential", async function () {
         const expiringHash = ethers.id("ExpiringCredential");
         const expiry = (await time.latest()) + 3600;

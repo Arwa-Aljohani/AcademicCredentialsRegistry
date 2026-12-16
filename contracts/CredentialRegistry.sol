@@ -192,7 +192,7 @@ function verifyCredential(bytes32 credentialHash)
 
     if (
         credential.expiresAt != 0 &&
-        block.timestamp > credential.expiresAt
+        block.timestamp >= credential.expiresAt
     ) {
         return VerifyResult.Expired;
     }
