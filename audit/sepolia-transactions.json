@@ -1,0 +1,29 @@
+{
+  "contractAddress": "0x35E4E2d4d7763ab7b3BbdBC6e59e4A9fd06070f0",
+  "transactions": [
+    {
+      "action": "Add Issuer",
+      "transactionHash": "0x0a38423e56e010d4e4da947cbdab8fcc140c821379557eec7af00a555d2647cf",
+      "gasUsed": "130866",
+      "status": 1
+    },
+    {
+      "action": "Add Revoker",
+      "transactionHash": "0x6216e8ab1e9ef57400f240164bcbdf227111f03c7bf54f677e49113826ccaa2c",
+      "gasUsed": "130842",
+      "status": 1
+    },
+    {
+      "action": "Issue Credential",
+      "transactionHash": "0x771533c355ac0e1d4e7ccc3d8df8db8acb9d41e6067495c8a348258904cfefff",
+      "gasUsed": "133556",
+      "status": 1
+    },
+    {
+      "action": "Revoke Credential",
+      "transactionHash": "0x3890f8efd22a1d4f1e622f512aa733bf6d34bae45809e3facfd6f4e706a21ad0",
+      "gasUsed": "36361",
+      "status": 1
+    }
+  ]
+}
