@@ -206,7 +206,7 @@ function verifyCredential(bytes32 credentialHash)
     view
     returns (Credential memory)
 {
-    if (_credentials[credentialHash].status == Status.None) {
+   if (_credentials[credentialHash].issuer == address(0)) {
         revert CredentialNotFound(credentialHash);
     }
 

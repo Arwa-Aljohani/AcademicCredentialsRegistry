@@ -5,11 +5,6 @@ Problem executing hardhat: ◇ injected env (0) from .env
 
 'npx hardhat compile --force' running (wd: /workspaces/AcademicCredentialsRegistry)
 INFO:Detectors:
-Detector: incorrect-equality
-CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#204-214) uses a dangerous strict equality:
-	- _credentials[credentialHash].status == Status.None (contracts/CredentialRegistry.sol#209)
-Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
-INFO:Detectors:
 Detector: timestamp
 CredentialRegistry.issueCredential(bytes32,uint64) (contracts/CredentialRegistry.sol#114-139) uses timestamp for comparisons
 	Dangerous comparisons:
@@ -19,7 +14,7 @@ CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#1
 	- credential.expiresAt != 0 && block.timestamp >= credential.expiresAt (contracts/CredentialRegistry.sol#194-195)
 CredentialRegistry.getCredential(bytes32) (contracts/CredentialRegistry.sol#204-214) uses timestamp for comparisons
 	Dangerous comparisons:
-	- _credentials[credentialHash].status == Status.None (contracts/CredentialRegistry.sol#209)
+	- _credentials[credentialHash].issuer == address(0) (contracts/CredentialRegistry.sol#209)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
 INFO:Detectors:
 Detector: pragma
@@ -83,4 +78,4 @@ Detector: unindexed-event-address
 Event Pausable.Paused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but no indexed parameters
 Event Pausable.Unpaused(address) (node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but no indexed parameters
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
-INFO:Slither:. analyzed (7 contracts with 102 detectors), 10 result(s) found
+INFO:Slither:. analyzed (7 contracts with 102 detectors), 9 result(s) found
