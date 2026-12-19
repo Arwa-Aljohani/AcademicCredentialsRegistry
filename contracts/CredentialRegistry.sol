@@ -47,7 +47,14 @@ contract CredentialRegistry is AccessControl, Pausable {
 
     /// @dev key = keccak256(graduate data + salt), computed OFF-chain.
     ///      Name, student ID, etc. never touch the blockchain.
-    mapping(bytes32 => Credential) private _credentials;
+    struct StoredCredential {
+        address issuer;
+        uint40 issuedAt;
+        uint40 expiresAt;
+        Status status;
+    }
+
+    mapping(bytes32 => StoredCredential) private _credentials;
 
     // =========================================================
     //  Events  (one for every state change)
@@ -124,14 +131,14 @@ if (_credentials[credentialHash].status != Status.None) {
     revert CredentialAlreadyExists(credentialHash);
 }
 
-if (expiresAt != 0 && expiresAt <= block.timestamp) {
+if ((expiresAt != 0 && expiresAt <= block.timestamp) || expiresAt > type(uint40).max) {
     revert InvalidExpiry();
 }
 
-_credentials[credentialHash] = Credential({
+_credentials[credentialHash] = StoredCredential({
     issuer: msg.sender,
-    issuedAt: uint64(block.timestamp),
-    expiresAt: expiresAt,
+    issuedAt: uint40(block.timestamp),
+    expiresAt: uint40(expiresAt),
     status: Status.Active
 });
 
@@ -154,7 +161,7 @@ emit CredentialIssued(credentialHash, msg.sender, expiresAt);
         revert EmptyReason();
     }
 
-    Credential storage credential = _credentials[credentialHash];
+    StoredCredential storage credential = _credentials[credentialHash];
 
     if (credential.status == Status.None) {
         revert CredentialNotFound(credentialHash);
@@ -180,7 +187,7 @@ function verifyCredential(bytes32 credentialHash)
     view
     returns (VerifyResult)
 {
-    Credential storage credential = _credentials[credentialHash];
+    StoredCredential storage credential = _credentials[credentialHash];
 
     if (credential.status == Status.None) {
         return VerifyResult.NotFound;
@@ -210,5 +217,6 @@ function verifyCredential(bytes32 credentialHash)
         revert CredentialNotFound(credentialHash);
     }
 
-    return _credentials[credentialHash];
+    StoredCredential storage c = _credentials[credentialHash];
+    return Credential(c.issuer, uint64(c.issuedAt), uint64(c.expiresAt), c.status);
 }}
